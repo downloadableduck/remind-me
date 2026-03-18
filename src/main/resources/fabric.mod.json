@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "remind-me",
+	"version": "${version}",
+	"name": "Remind Me",
+	"description": "simple mod for reminders",
+	"authors": [
+		"downloadableduck"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/remind-me/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.jeff.remindme.RemindME"
+		],
+		"client": [
+			"com.jeff.remindme.RemindMEClient"
+		]
+	},
+	"mixins": [
+		"remind-me.mixins.json",
+		{
+			"config": "remind-me.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.18.4",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
