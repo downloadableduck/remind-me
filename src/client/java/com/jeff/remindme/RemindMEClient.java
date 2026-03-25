@@ -3,7 +3,7 @@ package com.jeff.remindme;
 import com.mojang.brigadier.arguments.DoubleArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
@@ -12,6 +12,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.animal.cow.CowSoundVariants;
+import net.minecraft.world.entity.animal.feline.CatSoundVariants;
 import net.minecraft.world.entity.animal.wolf.WolfSoundVariants;
 
 public class RemindMEClient implements ClientModInitializer {
@@ -21,12 +23,13 @@ public class RemindMEClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
-            dispatcher.register(ClientCommandManager.literal("remindme")
-                    .then(ClientCommandManager.argument("minutes", DoubleArgumentType.doubleArg())
-                            .then(ClientCommandManager.argument("message", StringArgumentType.greedyString())
+            dispatcher.register(ClientCommands.literal("remindme")
+                    .then(ClientCommands.argument("minutes", DoubleArgumentType.doubleArg())
+                            .then(ClientCommands.argument("message", StringArgumentType.greedyString())
                                     .executes(context -> {
                                         this.minutes = (DoubleArgumentType.getDouble(context, "minutes") * 60) * 20;
                                         this.message = StringArgumentType.getString(context, "message");
+                                        context.getSource().sendFeedback(Component.literal("Reminder set in " + minutes + " for " + message));
                                         return 1;
                                     })
                             )
@@ -49,9 +52,9 @@ public class RemindMEClient implements ClientModInitializer {
          int i = (int) (Math.random() * 10);
         SoundEvent soundEvent;
          if (i == 0) {
-             soundEvent = SoundEvents.CAT_AMBIENT;
+             soundEvent = SoundEvents.CAT_SOUNDS.get(CatSoundVariants.SoundSet.CLASSIC).adultSounds().ambientSound().value();
          } else if (i == 1) {
-             soundEvent = SoundEvents.WOLF_SOUNDS.get(WolfSoundVariants.SoundSet.CLASSIC).growlSound().value();
+             soundEvent = SoundEvents.WOLF_SOUNDS.get(WolfSoundVariants.SoundSet.CLASSIC).adultSounds().growlSound().value();
          } else if (i == 2) {
              soundEvent = SoundEvents.GENERIC_EXPLODE.value();
          } else if (i == 3) {
@@ -63,7 +66,7 @@ public class RemindMEClient implements ClientModInitializer {
          } else if (i == 6) {
              soundEvent = SoundEvents.SHEEP_AMBIENT;
          } else if (i == 7) {
-             soundEvent = SoundEvents.COW_AMBIENT;
+             soundEvent = SoundEvents.COW_SOUNDS.get(CowSoundVariants.SoundSet.CLASSIC).ambientSound().value();
          } else if (i == 8) {
              soundEvent = SoundEvents.EVOKER_AMBIENT;
          } else if (i == 9) {
